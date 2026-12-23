@@ -22,6 +22,10 @@ function checkPosts(file: string): number {
     seenIds.add(match[2]);
   }
   if (handles.size !== 1) throw new Error('the 4 posts must share one X account');
+  // Report the ids in posting order so a swapped or stale link is easy to spot
+  // in the run log before the hand-in is scored.
+  const ordered = [...seenIds].sort((a, b) => (BigInt(a) < BigInt(b) ? -1 : 1));
+  console.log(`posts by @${[...handles][0]}: ${ordered.join(', ')}`);
   return seenIds.size;
 }
 
